@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>LRT Report App</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Edmonton LRT Accessibility & Safety Reporter </h1>
+
+    <form id="reportForm">
+
+      <label for="issue">Issue Type:</label> 
+      <select id="issue"> 
+        <option>Please select one</option>
+        <option value="accessibility">Accessibility</option>
+        <option value="safety">General Safety</option>w
+      </select>
+      
+      <br>
+      <br>
+
+      <!-- Depending on the train line chosen, only present the 
+       user with the relevant stations for that train line-->
+      <label for="trainline">Train Line:</label>
+        <select id="trainline">
+            <option>Select train line</option>
+            <option value="Capital">Capital Line</option>
+            <option value="Metro">Metro Line</option>
+            <option value="Valley">Valley Line</option>
+        </select>
+
+        <br>
+        <br>
+
+      <label for="station">Station:</label>
+      <select id="station">
+        <option value="">Select your station</option>
+
+      </select>
+
+      <br>
+      <br>
+
+      <label>Describe the issue:</label><br>
+      <textarea id="description" required></textarea><br><br>
+
+      <label>Take a photo:</label><br>
+      <input type="file" id="photo" accept="image/*" capture="camera"><br><br>
+
+      <button type="submit">Submit Report</button>
+    </form>
+
+    <p id="status"></p>
+
+    <script src="reportform.js"></script>
+  </body>
+</html>
