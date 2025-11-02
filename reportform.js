@@ -1,14 +1,10 @@
-document.getElementById("reportForm").addEventListener("submit", (e) => {
+document.getElementById("reportForm").addEventListener("submit", function(e) {
     e.preventDefault(); // stop page from refreshing
   
     const description = document.getElementById("description").value;
     const photo = document.getElementById("photo").files[0];
-  
-    // You can show a simple confirmation for now
     document.getElementById("status").innerText = "Your report has been submitted!";
-  
-    console.log("Description:", description);
-    console.log("Photo:", photo);
+
   });
 
 const StationsLine = {
@@ -24,7 +20,8 @@ const StationsLine = {
 var trainLine = document.getElementById("trainline");
 var stationSelect = document.getElementById("station");
 
-// Add event listener to train line dropdown
+// Add event listener to train line dropdown 
+// This allows the dropdown menu to change depending on train line selected
 trainLine.addEventListener("change", function() {
     var selectedTrainLine = trainLine.value;
 
@@ -36,14 +33,14 @@ trainLine.addEventListener("change", function() {
         return;
     }
 
-    // Get stations for the selected line
+    // Get station list for the selected line
     var stations = StationsLine[selectedTrainLine];
 
     // Add stations to dropdown
     stations.forEach(function(station) {
         var option = document.createElement("option");
         option.value = station;
-        option.textContent = station;
+        option.textContent = station; // textContent gets all the text within the 
         stationSelect.appendChild(option);
 
     });
